@@ -55,12 +55,12 @@ docker-compose build --no-cache
 
 Select compatible revisions in `neo` and `neo-node`, then build with `--build-arg NEO_NODE_BUILD=source`. The Docker build compiles the CLI and plugins against your checked-out Neo core.
 
-The exact `neo-node` tag `v3.10.2` expects a storage API that differs from the `neo` tag with the same name. To build that Neo Node tag from source, use this compatible Neo core commit, which includes the multisignature validation fix.
+Use the same release tag for both submodules, for example `v3.11.3`.
 
 ```sh
 git submodule update --init --recursive
-git -C neo-node switch --detach refs/tags/v3.10.2
-git -C neo switch --detach 71e32e9e0ffe84193fd2f8aba665d63dab7d1c61
+git -C neo-node switch --detach refs/tags/v3.11.3
+git -C neo switch --detach refs/tags/v3.11.3
 docker compose build --build-arg NEO_NODE_BUILD=source neo-consensus
 ```
 
