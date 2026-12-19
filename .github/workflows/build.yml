@@ -5,12 +5,12 @@ on:
     inputs:
       publish:
         description: 'Publish to ghcr?'
-        required: true
-        default: 'true'
+        type: boolean
+        default: true
       set-latest-tag:
         description: 'Publish tag "latest"?'
-        required: true
-        default: 'false'
+        type: boolean
+        default: false
 
 env:
   IMAGE_ID: ghcr.io/axlabs/neo3-privatenet-docker/neo-cli-with-plugins
@@ -62,7 +62,7 @@ jobs:
           target: neo-cli-final
           build-args: NEO_NODE_VERSION=${{ steps.loadenv.outputs.neo-node-version }}
           context: ./
-          outputs: type=image,name=${{ env.IMAGE_ID }},push-by-digest=true,name-canonical=true,push=${{ github.event.inputs.publish }}
+          outputs: type=image,name=${{ env.IMAGE_ID }},push-by-digest=true,name-canonical=true,push=${{ inputs.publish }}
 
       - name: Clean up digests dir - neo-cli-with-plugins
         run: |
@@ -75,7 +75,7 @@ jobs:
           touch "/tmp/digests-plugins-image/${digest#sha256:}"
 
       - name: Upload digest - neo-cli-with-plugins
-        if: github.event.inputs.publish == 'true'
+        if: inputs.publish
         uses: actions/upload-artifact@v7
         with:
           name: digests-plugins-image-${{ env.PLATFORM_PAIR }}
@@ -85,7 +85,7 @@ jobs:
 
   merge-docker-manifests:
     runs-on: ubuntu-24.04
-    if: github.event.inputs.publish == 'true'
+    if: inputs.publish
     needs:
       - build
     steps:
@@ -122,7 +122,7 @@ jobs:
         working-directory: /tmp/digests-plugins-image
         run: |
           TAGS="-t ${{ env.IMAGE_ID }}:${{ steps.loadenv.outputs.image-tag }}"
-          if [[ "${{ github.event.inputs.set-latest-tag }}" == "true" ]]; then
+          if [[ "${{ inputs.set-latest-tag }}" == "true" ]]; then
             TAGS+=" -t ${{ env.IMAGE_ID }}:latest"
           fi
           docker buildx imagetools create $TAGS \
