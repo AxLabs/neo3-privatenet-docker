@@ -60,7 +60,7 @@ jobs:
           platforms: ${{ matrix.platform }}
           file: ./docker/Dockerfile.neo-node-with-plugins
           target: neo-cli-final
-          build-args: IMAGE_TAG=${{ steps.loadenv.outputs.image-tag }}
+          build-args: NEO_NODE_VERSION=${{ steps.loadenv.outputs.neo-node-version }}
           context: ./
           outputs: type=image,name=${{ env.IMAGE_ID }},push-by-digest=true,name-canonical=true,push=${{ github.event.inputs.publish }}
 

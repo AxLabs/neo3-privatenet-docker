@@ -10,8 +10,9 @@ ARG REGEX_EXCLUDE_PLUGINS=".*(MPTTrie|RpcClient|SignClient)"
 # Download the Neo.CLI and plugins from the same upstream release tag.
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS neo-release
 
-# When changing the release tag, check the .NET SDK version and plugin archive names.
-ARG NEO_NODE_VERSION=v3.10.2
+# The release tag comes from NEO_NODE_VERSION in .env. When changing it, check the
+# .NET SDK version and plugin archive names.
+ARG NEO_NODE_VERSION
 ARG TARGETARCH
 ARG REGEX_EXCLUDE_PLUGINS
 

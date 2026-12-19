@@ -6,7 +6,7 @@ services:
       dockerfile: ./docker/Dockerfile.neo-node-with-plugins
       target: neo-cli-final
       args:
-        IMAGE_TAG: ${IMAGE_TAG}
+        NEO_NODE_VERSION: ${NEO_NODE_VERSION}
     image: ghcr.io/axlabs/neo3-privatenet-docker/neo-cli-with-plugins:${IMAGE_TAG}
     hostname: neo-consensus
     container_name: neo-consensus
