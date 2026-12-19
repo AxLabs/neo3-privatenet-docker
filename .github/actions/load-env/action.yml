@@ -5,6 +5,9 @@ outputs:
   image-tag:
     description: 'Base image id'
     value: ${{ steps.loadenv.outputs.IMAGE_TAG }}
+  neo-node-version:
+    description: 'Neo Node release tag'
+    value: ${{ steps.loadenv.outputs.NEO_NODE_VERSION }}
 
 runs:
   using: "composite"
@@ -14,4 +17,5 @@ runs:
       run: |
         set -o allexport; source .env; set +o allexport
         echo "IMAGE_TAG=$IMAGE_TAG" >> $GITHUB_OUTPUT
+        echo "NEO_NODE_VERSION=$NEO_NODE_VERSION" >> $GITHUB_OUTPUT
       shell: bash
